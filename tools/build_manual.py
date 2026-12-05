@@ -168,7 +168,7 @@ def help_sections(help_text: str) -> dict[str, list[str]]:
               and not KEY_LINE["en"].match(line)):
             name = line[:-1]
         if name is not None:
-            current = re.sub(r"\s*\(.*\)$", "", name).strip()
+            current = re.sub(r"\s*[（(].*[）)]$", "", name).strip()
             sections[current] = []
         elif current is not None:
             sections[current].append(line)
@@ -578,7 +578,8 @@ def part_furnishings() -> str:
     mid = band_centers().index(1000)
 
     def area(value: float) -> str:
-        return tr(f"{value:g}平方メートル", f"{value:g} square metres")
+        unit = "square metre" if value == 1 else "square metres"
+        return tr(f"{value:g}平方メートル", f"{value:g} {unit}")
 
     rows = [(f.label, area(f.absorption_area[mid]), area(f.blocking_area))
             for f in FURNISHINGS.values()]

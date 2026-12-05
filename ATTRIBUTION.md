@@ -1,22 +1,25 @@
-# サードパーティデータの表示（ATTRIBUTION）
+# 外部のデータの出典と表示（ATTRIBUTION）
 
-このリポジトリに含まれるデータのうち、外部提供のものを以下に示す。
-**これらを組み込んだソフトウェアを配布・販売する場合、この表示を
-製品側（About画面、README、ドキュメント等）に再掲する必要がある。**
+このリポジトリに含まれるデータのうち、外部から提供されたものの出典と表示を
+示す。**これらを組み込んだソフトウェアを配布・販売する場合は、この表示を
+製品側（About 画面、README、説明書など）にも載せる必要がある。**
+（English: [ATTRIBUTION.en.md](ATTRIBUTION.en.md)）
 
 ---
 
 ## 材質の吸音率の表（pyroomacoustics）
 
-（`assets/space_ir/` の焼き込み済みの残響の尾は、この表の材質を使って
-pyroomacoustics で計算した自作の出力で、`assets/reverb/` の IR と同じく外部の
-制約は無い。）
+`audiospace/data/materials.json` にある材質ごとの吸音率（7帯域、
+125Hz〜8kHz）は、pyroomacoustics の材質データベースから書き出したもの
+（書き出しは `tools/build_materials.py`）。データベースで帯域が6つしか無い
+材質は、最後の値を延ばして7つにそろえた（`padded` に印がある）。材質
+「open」（吸音率1）は audiospace で足したもので、出典の表には無い。
+`materials_ja.json` と `materials_en.json` にある短い読みやすい名前は、
+audiospace で付けたもの。
 
-`audiospace/data/materials.json` の材質ごとの吸音率（7帯域、125Hz〜8kHz）は、
-pyroomacoustics の材質データベースから書き出したもの
-（`tools/build_materials.py`）。帯域が6つしか無い材質は最後の値を延ばして
-7つにそろえた（`padded` に印がある）。「open」（吸音率1）は audiospace で
-足したもので、出典の表には無い。
+`assets/space_ir/` にある焼き込み済みの残響の尾は、この表の材質を使って
+pyroomacoustics で計算した、audiospace 自身の出力である。`assets/reverb/`
+の IR と同じく、外部の制約は無い。
 
 pyroomacoustics のライセンス（MIT）:
 
@@ -46,9 +49,10 @@ SOFTWARE.
 
 ## Viking HRTF Dataset v2
 
-- **場所**: `assets/hrtf/viking/subj_*.sofa`（無改変）と、そこから作った
-  既定 HRTF の `audiospace/data/default_horizontal.npz`（改変あり）と、
-  全天球の `audiospace/data/default_sphere.npz`（測定値は変えず、npz に変換）
+- **場所**: `assets/hrtf/viking/subj_*.sofa`（無改変）。そこから作った
+  既定 HRTF として、水平面の `audiospace/data/default_horizontal.npz`
+  （改変あり）と、全天球の `audiospace/data/default_sphere.npz`（測定値は
+  変えず、npz に変換）
 - **ライセンス**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   https://creativecommons.org/licenses/by/4.0/
 - **v2 の作者**: Simone Spagnol, Riccardo Miccini, Rúnar Unnthórsson
@@ -59,12 +63,17 @@ SOFTWARE.
   pp. 55-60, Málaga, Spain
 - **入手元**: https://sofacoustics.org/data/database/viking/
 
-v2 と初版で著者が異なる。データセット付属の `documentation.pdf` は、
-利用時に両方を引用するよう求めている。表示文にも両方を入れる。
+v2 と初版では著者が異なる。データセットに付属する `documentation.pdf` は、
+利用するときに両方を引用するよう求めている。そのため、表示文にも両方を
+入れている。
 
 ### 表示文（製品に記載する文言）
 
-既定 HRTF を使う場合の文面。`audiospace.attribution()` も同じ英文を返す。
+使うデータに合わせて、次の文面を載せる。
+
+#### 水平面の既定 HRTF を使う場合
+
+`audiospace.attribution()` も同じ英文を返す。
 
 ```
 This software includes HRTF data from the Viking HRTF Dataset v2
@@ -87,9 +96,11 @@ Bjornsson, Unnthorsson 作、SMC 2019）です。CC BY 4.0
 改変: 水平面のみに限定・SOFA から NumPy の npz 形式に変換。
 ```
 
-全天球の既定 HRTF（`default_hrir(full_sphere=True)`、
-`SpatialPlayer.open(full_sphere=True)`）を使う場合の文面。
-`audiospace.attribution(full_sphere=True)` も同じ英文を返す。
+#### 全天球の既定 HRTF を使う場合
+
+`default_hrir(full_sphere=True)` や `SpatialPlayer.open(full_sphere=True)`
+で使う HRTF の文面。`audiospace.attribution(full_sphere=True)` も同じ英文を
+返す。
 
 ```
 This software includes HRTF data from the Viking HRTF Dataset v2 by
@@ -112,11 +123,23 @@ Bjornsson, Unnthorsson 作、SMC 2019）です。CC BY 4.0
 改変: SOFA から NumPy の npz 形式に変換（測定値は変えていない）。
 ```
 
-両方を使う場合は、水平面の文面と全天球の文面を並べて載せれば確実。
+#### 両方を使う場合
 
-SOFA を無改変のまま使う場合は、最後の改変の文（Modified 以降）を除く。
-`tools/bake_hrtf_asset.py` を別の条件で焼いた場合は、npz に入る文面が
-その条件に合わせて変わるので、`attribution()` の出力を使う。
+水平面の文面と全天球の文面を並べて載せれば確実。
+
+#### SOFA を無改変のまま使う場合
+
+上の文面から、最後の改変の文（英文は「Modified」以降、日本語版は
+「改変:」以降）を除く。水平面と全天球のどちらの文面から除いても、
+同じ文になる。
+
+#### 別の条件で焼いた npz を使う場合
+
+`tools/bake_hrtf_asset.py` を別の条件で焼いた場合は、npz に入る文面も
+その条件に合わせて変わる。既定の場所に焼き直したなら、`attribution()` の
+出力を使う。`--out` で別の場所に書き出した npz は `attribution()` では
+読めないので、`HrirSet.read_npz_meta(そのファイル)["attribution"]` で
+文面を取り出す。
 
 ### 研究で使う場合の引用
 
@@ -129,33 +152,36 @@ SOFA を無改変のまま使う場合は、最後の改変の文（Modified 以
 
 ### CC BY 4.0 で許可されること・必要なこと
 
-- **商用利用可**。有償ソフトウェアへの組み込み・販売ができる
-- **改変可**。リサンプリング、間引き、フォーマット変換をしてよい
+- **商用利用可**。有償のソフトウェアに組み込んで販売できる
+- **改変可**。リサンプリング、間引き、形式の変換をしてよい
 - **必要な表示**: 作者名、出典、ライセンス名とそのリンク、改変した場合は
   その旨
-- コピーレフトではないため、**組み込んだ側のソースコード開示義務はない**
+- コピーレフトではないため、**組み込んだ側のソースコードを開示する義務はない**
 
 ### データの内容
 
-KEMAR ダミーヘッドに20種類の人工シリコン耳介を付け替えて測定したもの。
+KEMAR ダミーヘッドに、20種類の人工シリコン耳介を付け替えて測定したもの。
 
-- `subj_A.sofa` 〜 `subj_T.sofa`: 20種類の耳介ごとの測定
+- `subj_A.sofa` 〜 `subj_T.sofa`: 20種類の耳介それぞれの測定
 - `subj_Z.sofa`: 耳介なし（pinna-less）の条件
-- 各ファイル 1513方向（方位0〜355度、仰角 -45〜+90度）、128タップ、48000Hz
-- ダミーヘッド由来なので個人の生体データは含まれない
+- 各ファイルは1513方向（方位0〜355度、仰角−45〜+90度）、128タップ、
+  48000Hz
+- ダミーヘッドで測ったものなので、個人の生体データは含まれない
 
-耳介の形は人によって大きく違い、前後判別や仰角の知覚に直結する。
-20種類あるので、複数の耳介で聞き比べて自分に合うものを選べる。
+耳介の形は人によって大きく違い、前後の聞き分けや仰角の知覚に直結する。
+20種類あるので、複数の耳介を聞き比べて、自分に合うものを選べる。
 
 ---
 
 ## 改変の記録
 
-`audiospace` は読み込み時に以下の変換を行うことがある。CC BY の
-「改変した場合はその旨を示す」に該当するため記録しておく。
+`audiospace` は、HRTF のデータを読み込むときに次の変換をすることがある。
+これらは CC BY の「改変した場合はその旨を示す」に当たるので、ここに記録
+しておく。
 
-- サンプルレート変換（`HrirSet.resampled()`、既定では出力デバイスに追従）
-- 受信機を先頭2チャンネルに切り詰め
-- 座標が Cartesian の場合は球面座標へ変換
+- サンプルレートの変換（`HrirSet.resampled()`。既定では出力デバイスの
+  サンプルレートに合わせる）
+- 受信点（receiver）を先頭の2チャンネルに切り詰める
+- 音源の座標が直交座標（Cartesian）なら、球面座標へ変換する
 
-元データそのものは `assets/hrtf/viking/` に無改変で保存してある。
+元のデータそのものは、`assets/hrtf/viking/` に無改変で保存してある。

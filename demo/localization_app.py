@@ -119,7 +119,7 @@ def answer_text(number: int, correct: bool, extra: str, truth: str) -> str:
 def list_hrtf_choices() -> list[tuple[str, Path | None]]:
     """(表示名, SOFAパス) の一覧。合成HRIRは None。"""
     items: list[tuple[str, Path | None]] = [
-        (tr("合成HRIR (前後の区別なし、依存最小)",
+        (tr("合成HRIR（前後の区別なし、依存最小）",
             "Synthetic HRIR (no front/back difference, fewest "
             "dependencies)"), None)]
     for path in sorted(HRTF_DIR.glob("subj_*.sofa")):
@@ -217,7 +217,7 @@ class SoundBank:
 
 
 SOUND_KINDS = [
-    (tr("ノイズバースト3連 (定位しやすい、推奨)",
+    (tr("ノイズバースト3連（定位しやすい、推奨）",
         "Three noise bursts (easy to locate, recommended)"), "noise_bursts"),
     (tr("連続ノイズ", "Continuous noise"), "continuous"),
     (tr("クリック", "Click"), "click"),
@@ -227,83 +227,83 @@ SOUND_KINDS = [
 HELP_TEXT_JA = """定位確認ツール
 
 ■ モード
-F2  試聴の開始と停止 (音が周囲を回ります)
-Shift+F2 上下の聞き比べ (採点なし)
+F2  試聴の開始と停止（音が周囲を回ります）
+Shift+F2 上下の聞き比べ（採点なし）
     テンキーのスラッシュで真上、8で上、5で水平、2で下の音が
     正面で鳴ります。テストの前に4つの高さを聞き比べるためのモードです。
     押したときは読み上げません。
-Ctrl+Shift+F2 8方向の聞き比べ (採点なし)
-    テンキーの1から9 (5を除く) で、その方向の音が水平に鳴ります。
+Ctrl+Shift+F2 8方向の聞き比べ（採点なし）
+    テンキーの1から9（5を除く）で、その方向の音が水平に鳴ります。
     キーの並びがそのまま方向の配置です。8で前、2で後ろ、4で左、6で右。
     方向は、いまの自分から見た向きです。押したときは読み上げません。
-F3  クイズ (難易度に応じて10問から24問、成績を測る)
-F7  訓練 (間違えた方向を重点的に、連続正解で終了)
-F8  耳介の選定 (複数の耳介を試して合うものを探す)
-    毎回、現在の最良を基準として同席させます。回を重ねると
+F3  クイズ（難易度に応じて10問から24問、成績を測る）
+F7  訓練（間違えた方向を重点的に、連続正解で終了）
+F8  耳介の選定（複数の耳介を試して合うものを探す）
+    毎回、いまの最良の耳介を、比べる基準として入れます。回を重ねると
     聞き手も上達するため、同じ回の中で比べないと差が分かりません。
     結果は通算で積み上がるので、何回かに分けて全種類を試せます。
-F11 首振りの効果測定 (ありとなしを1問ごとに交互に出して比べる)
+F11 首振りの効果測定（ありとなしを1問ごとに交互に出して比べる）
     どちらの条件かは出題時には言いません。実施中は矢印キーでの
     向きの変更を控えると、条件の比較が正確になります。
-Shift+F3 上下の聴き取り (真上・上・水平・下の4択)
+Shift+F3 上下の聴き取り（真上・上・水平・下の4択）
     実測 Viking を選んでいるときだけ使えます。方位は難易度の
     方向から選びますが、答えるのは高さだけです。
-Ctrl+F3 正面固定の上下の聴き取り (真上・上・水平・下の4択)
+Ctrl+F3 正面固定の上下の聴き取り（真上・上・水平・下の4択）
     音は毎回正面から鳴り、変わるのは高さだけです。
     上下の聞こえ方の違いそのものを聞き比べるためのモードです。
 Ctrl+F8 上下用の耳介の選定
     F8 の上下版です。正面固定の上下4択で耳介を順に試します。
     通算成績は前後用とは別に積み上がり、F10 で続けて読み上げます。
-Ctrl+F2 回る向きの聴き取り (24問)
+Ctrl+F2 回る向きの聴き取り（24問）
     音が自分の周りを半周します。水平に回る音は、左回りか右回りかを
     答えます。左回りは上から見て反時計回り、前から左、後ろ、右の順です。
     回り始めの方向は毎回変わります。前と後ろを取り違えると、回る向きが
     逆に聞こえます。頭上を越える音は、前から後ろへか、後ろから前へかを
-    答えます (実測 Viking を選んでいるときだけ出題します)。
+    答えます（実測 Viking を選んでいるときだけ出題します）。
 
 ■ 操作
-テンキーの0  繰り返し再生のオンとオフ (起動時はオン)
+テンキーの0  繰り返し再生のオンとオフ（起動時はオン）
     オンのときは、テンキーで答えるまで出題音を間を空けて
     鳴らし続けます。読み上げに紛れて聞き逃しても待てば聞けます。
-テンキーの*  基準音のオンとオフ (起動時はオン)
+テンキーの*  基準音のオンとオフ（起動時はオン）
     上下の聴き取りで、問題の音の前に同じ方位・水平の音を鳴らします。
     2つ目の音が1つ目より上か下かを比べて答えられます。
 F4  出題をもう一度聞く
 F5  結果の読み上げ
-F6  音を止める (繰り返しも止まります。F4 で再開)
+F6  音を止める（繰り返しも止まります。F4 で再開）
 F9  いまの設定の読み上げ
 F10 耳介の通算成績の読み上げ
-F1  この説明の窓を開く (上下の矢印で1行ずつ読み、Escape で閉じる)
+F1  この説明の窓を開く（上下の矢印キーで1行ずつ読み、Escape で閉じる）
 Escape  終了
 
-■ 回答 (テンキー)
+■ 回答（テンキー）
 7 8 9      左斜め前 / 前 / 右斜め前
 4   6      左       /    / 右
 1 2 3      左斜め後ろ / 後ろ / 右斜め後ろ
 キーの並びがそのまま方向の配置になっています。
 
-■ 回る向きの聴き取りでの回答 (テンキー)
-4  左回り (前から左へ回る向き)
-6  右回り (前から右へ回る向き)
+■ 回る向きの聴き取りでの回答（テンキー）
+4  左回り（前から左へ回る向き）
+6  右回り（前から右へ回る向き）
 8  頭上を後ろから前へ
 2  頭上を前から後ろへ
 音が進む向きを、キーの位置で表しています。
 
-■ 上下の聴き取りでの回答 (テンキー、上から縦に並ぶ)
-/  真上 (90度)
-8  上 (45度)
+■ 上下の聴き取りでの回答（テンキー、上から縦に並ぶ）
+/  真上（90度）
+8  上（45度）
 5  水平
-2  下 (45度)
+2  下（45度）
 下は45度までです。実測データが下45度までしかないためです。
 
-■ 向きを変える (前後を見分けるのに有効)
+■ 向きを変える（前後を見分けるのに有効）
 左右の矢印キー  その場で15度ずつ向きを変える
-上下の矢印キーは画面の操作 (選択肢や一覧の移動) に使います。
+上下の矢印キーは画面の操作（選択肢や一覧の移動）に使います。
 音源は動きません。自分が回ると、前の音と後ろの音は
 逆向きに動きます。この差は誰にでも分かります。
 回答は「いまの自分から見た方向」で答えてください。
 
-■ 上下を聞き分ける手がかり (設定欄。起動時はすべてオフ)
+■ 上下を聞き分ける手がかり（設定欄。起動時はすべてオフ）
 首かしげ     首を左右の肩へ交互に傾ける揺れを自動で加えます。
              上の音と下の音が左右へ逆向きに動き、正面・水平の音は
              動きません。耳の形の個人差に左右されない手がかりです。
@@ -316,31 +316,31 @@ Escape  終了
              反射音の時間差が長くなります。
 いずれも Tab で設定欄へ移動して切り替えます。
 
-■ 空間 (設定欄、起動時はなし)
+■ 空間（設定欄、起動時はなし）
 木の床と木の壁の部屋、コンクリートの部屋、何もない道、建物の間の道
 などから選びます。床・壁・天井の材質で、壁や床からの反射が方向つきで
 聞こえ、残響の長さと音色も変わります。選んでいる間は「残響」の設定より
 優先します。空間には床や地面の反射が含まれるので、「床の反射」は
-オフにしてください (両方オンだと床の反射が二重になります)。
+オフにしてください（両方オンだと床の反射が二重になります）。
 「精密な残響」をオンにすると、閉じた部屋の残響を精密に計算した響きに
-します (用意した部屋は計算済みですぐ切り替わります)。建物の間の道や
+します（用意した部屋は計算済みですぐ切り替わります）。建物の間の道や
 何もない道など、開いた面のある空間では速い版のままです。
-「空間を自分で作る」と「残響を自分で作る」のボタン (設定欄、Tab で移動) で、
+「空間を自分で作る」と「残響を自分で作る」のボタン（設定欄、Tab で移動）で、
 大きさや6つの面の材質、残響の長さなどを決め、名前を付けて保存できます。
 保存したものは「自作」として空間や残響の選択肢に並びます。窓の中の
 「この設定で鳴らす」で、保存する前に正面の音で聞けます。
-「家具の量」と「人の数」(設定欄) で、選んでいる空間に家具と人を足せます。
+「家具の量」と「人の数」（設定欄）で、選んでいる空間に家具と人を足せます。
 部屋の大きさは同じでも、物や人がいると残響が短くなり、反射が散らされます。
 家具は閉じた部屋のときだけ効き、人はどの空間にも足されます。
 
 ■ 顔を上下に向ける
-Page Up    15度ずつ上を向く (真上の90度まで)
-Page Down  15度ずつ下を向く (真下の90度まで)
+Page Up    15度ずつ上を向く（真上の90度まで）
+Page Down  15度ずつ下を向く（真下の90度まで）
 音源は動きません。上を向くと、上の音が正面に近づきます。
 上下の聴き取りでは、顔の向きに関係なく
 「体から見た音の高さ」で答えてください。
 顔を大きく上に向けたまま下の音を聞くと、実測データの範囲
-(下45度まで) を外れ、正しい音になりません。
+（下45度まで）を外れ、正しい音になりません。
 
 ■ 注意
 ヘッドホンでの使用を前提としています。
@@ -416,8 +416,8 @@ Answers (numeric keypad):
 The keys are laid out like the directions.
 
 Answers in the rotation test (numeric keypad):
-4  counterclockwise (from the front toward the left)
-6  clockwise (from the front toward the right)
+4  counterclockwise (from the front towards the left)
+6  clockwise (from the front towards the right)
 8  overhead, back to front
 2  overhead, front to back
 The position of the key shows which way the sound moves.
@@ -437,7 +437,7 @@ behind move in opposite directions. Anyone can hear this difference.
 Answer with the direction as seen from where you face now.
 
 Up/down cues (settings, all off at start):
-Head tilt         Adds a sway of tilting your head toward each
+Head tilt         Adds a sway of tilting your head towards each
                   shoulder in turn. Sounds above and below move left
                   and right in opposite directions, and sounds in
                   front at ear level do not move. It does not depend
@@ -478,7 +478,7 @@ Furniture works only in closed rooms; people are added to any space.
 Facing up and down:
 Page Up    Face 15 degrees further up (up to straight up, 90 degrees)
 Page Down  Face 15 degrees further down (down to straight down)
-The sounds do not move. Facing up brings sounds above toward the front.
+The sounds do not move. Facing up brings sounds above towards the front.
 In the up/down tests, answer with the height of the sound as seen
 from your body, whichever way your face points.
 Listening to a low sound with your face turned far up goes beyond
@@ -2014,8 +2014,8 @@ class MainFrame(wx.Frame):
             self.stop_sound()
             return
         if abs(self._orbit_angle % 45.0) < 1.5:
-            self.SetStatusText(tr(f"いま {direction_name(self._orbit_angle)} "
-                                  f"({self._orbit_angle:.0f}度)",
+            self.SetStatusText(tr(f"いま{direction_name(self._orbit_angle)}"
+                                  f"（{self._orbit_angle:.0f}度）",
                                   f"Now {direction_name(self._orbit_angle)} "
                                   f"({self._orbit_angle:.0f} degrees)"))
 

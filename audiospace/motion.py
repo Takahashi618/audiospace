@@ -114,10 +114,10 @@ def wobble_labels() -> list[tuple[str, str]]:
     """(キー, 読み上げ用の表示名) の一覧。"""
     return [
         ("off", tr("なし", "Off")),
-        ("subtle", tr("弱め (振り幅4度)", "Subtle (4 degrees)")),
-        ("clear", tr("標準 (振り幅8度、推奨)",
+        ("subtle", tr("弱め（振り幅4度）", "Subtle (4 degrees)")),
+        ("clear", tr("標準（振り幅8度、推奨）",
                      "Standard (8 degrees, recommended)")),
-        ("strong", tr("強め (振り幅14度、三角波)",
+        ("strong", tr("強め（振り幅14度、三角波）",
                       "Strong (14 degrees, triangle wave)")),
     ]
 
@@ -147,7 +147,7 @@ def roll_labels() -> list[tuple[str, str]]:
     """(キー, 読み上げ用の表示名) の一覧。"""
     return [
         ("off", tr("なし", "Off")),
-        ("subtle", tr("弱め (振り幅6度)", "Subtle (6 degrees)")),
-        ("clear", tr("標準 (振り幅12度)", "Standard (12 degrees)")),
-        ("strong", tr("強め (振り幅20度)", "Strong (20 degrees)")),
+        ("subtle", tr("弱め（振り幅6度）", "Subtle (6 degrees)")),
+        ("clear", tr("標準（振り幅12度）", "Standard (12 degrees)")),
+        ("strong", tr("強め（振り幅20度）", "Strong (20 degrees)")),
     ]

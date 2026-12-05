@@ -346,7 +346,7 @@ class SpaceEditor(_EditorBase):
         # 残響が短くなり、反射が散らされる
         lbl = self.label(tr("家具の量（部屋のときだけ）。選ぶと、床の広さに"
                             "合わせて下の家具の数を入れます",
-                            "Amount of furniture (rooms only). Choosing one "
+                            "Furniture amount (rooms only). Choosing one "
                             "fills in the furniture numbers below to suit "
                             "the floor area"))
         self.furnish_keys = [None] + [k for k, _ in FURNISH_LEVELS]
@@ -354,7 +354,7 @@ class SpaceEditor(_EditorBase):
             self.body, choices=[tr("下の数をそのまま使う",
                                    "Use the numbers below as they are")]
             + [v for _, v in FURNISH_LEVELS])
-        self.cmb_furnish.SetName(tr("家具の量", "Amount of furniture"))
+        self.cmb_furnish.SetName(tr("家具の量", "Furniture amount"))
         self.add(lbl, self.cmb_furnish)
         self.cmb_furnish.Bind(wx.EVT_CHOICE, self.on_furnish)
         self.spn_contents: dict[str, wx.SpinCtrl] = {}

@@ -1,4 +1,4 @@
-﻿audiospace 0.8.4 Manual
+﻿audiospace 0.8.5 Manual
 
 Author: Takahashi. This is the English edition of the manual, written in October 2026.
 audiospace is a 3D audio component (a library) for games and tools for blind and visually impaired people, meant to be heard on headphones. It comes with the Localization Tool, which lets you check which direction sounds come from and how rooms sound. Both work with the keyboard and a screen reader (tested with NVDA and PC-Talker) alone.
@@ -63,7 +63,7 @@ The versions tested by the author are wxPython 4.2.5, numpy 2.4.6, scipy 1.17.1,
 
 -- Language
 
-The Localization Tool and the library show their text in Japanese when the display language of Windows (or the preferred language of macOS) is Japanese, and in English otherwise. This covers the window, the spoken announcements, the results and the saved files. To choose the language yourself, set the environment variable AUDIOSPACE_LANG to en (English) or ja (Japanese) before starting. The language is decided when the program starts, so restart it after changing this.
+The Localization Tool and the library show their text in Japanese when the display language of Windows (on a Mac, the first of the preferred languages) is Japanese, and in English otherwise. This covers the window, the spoken announcements, the results and the saved files. To choose the language yourself, set the environment variable AUDIOSPACE_LANG to en (English) or ja (Japanese) before starting. The language is decided when the program starts, so restart it after changing this.
 
 == 3. Setting up
 
@@ -71,7 +71,7 @@ There are four steps. The last one is optional.
 
 -- 3.1 Put the folder in place
 
-Extract the distributed zip file and put the resulting folder in a folder you can write to, such as Documents. Do not put it inside Program Files. The Localization Tool writes saved results (the logs folder) and your own spaces (the settings folder) inside this folder.
+Extract the distributed zip file and put the resulting folder in a folder you can write to, such as Documents. Do not put it inside Program Files. The Localization Tool writes inside this folder: your saved results (the logs folder), and your own spaces and reverbs and your choices in the settings area (the settings folder).
 To extract the zip file in File Explorer, select it, open the context menu with the Applications key (or Shift+F10), and choose Extract All.
 
 -- 3.2 Install Python
@@ -114,8 +114,8 @@ If no window opens and a black window shows some messages and stops, something i
 
 == 5. The screen
 
-There is one window. From top to bottom it has the settings, the Status log field and the Results list. Tab moves through them from the top. The key in brackets after the name of an item (for example Alt+H) moves straight to that item.
-- Settings: the HRTF, the type of sound, reverb, the settings that help you tell directions apart, the difficulty and so on. Changes take effect at once
+There is one window. From top to bottom it has the settings area, the Status log field and the Results list. Tab moves through them from the top. The key in brackets after the name of an item (for example Alt+H) moves straight to that item.
+- Settings area: the HRTF, the type of sound, reverb, the settings that help you tell directions apart, the difficulty and so on. Changes take effect at once
 - Status log: a read-only field with the guidance for each mode and the results
 - Results: the result of each answer, one per line
 
@@ -142,21 +142,21 @@ Listed from the top of the screen (the order of Tab). The key in brackets after 
 - Item: Status log (Alt+L) / Type: Read-only text / Value at start: no value / Possible values: The keyboard help at start; then mode guidance and results
 - Item: Results (Alt+K) / Type: List / Value at start: no value / Possible values: The result of each answer, one per line
 
-The choices in the settings area are saved when you close the tool and when you change a setting, and they carry over to the next start. What carries over: HRTF, sound type, head wobble, reverb, space, furniture amount, number of people, precise reverb, difficulty and front/back emphasis. The "value at start" in the table is the value when nothing has been saved yet.
-Head tilt, up/down emphasis and floor reflection always start off, even if you turned them on last time. Repeat playback and the reference sound always start on. The heading always starts at the front, level. When the settings from last time are loaded, the status log says so at its top when the tool starts. F9 reads the current settings.
+The choices in the settings area are saved when you change a setting and when you close the tool, and they carry over to the next start. These 10 items carry over: HRTF, sound type, head wobble, reverb, space, furniture amount, number of people, precise reverb, difficulty and front/back emphasis. The "value at start" in the table is the value when nothing has been saved yet.
+Head tilt, up/down emphasis and floor reflection do not carry over: whatever they were last time, they always start off (head tilt at Off, up/down emphasis at 0). Repeat playback and the reference sound always start on. You always start facing the front, level. When the settings from last time are loaded, the top of the Status log field says so when the tool starts.
 
 == 6. Basic use
 
-In every mode, you answer with the numeric keypad after the sound plays. Turn NumLock on (with NumLock off, the keypad keys work as arrows and other keys). Chapter 12 lists the answer keys.
+In the scored modes, you answer with the numeric keypad after the sound plays. Turn NumLock on (with NumLock off, the keypad keys work as arrows and other keys). Chapter 12 lists the answer keys.
 
 -- Answering
 
-In the modes where you answer a direction, the keys of the numeric keypad are laid out like the directions: 8 is front, 2 is back, 4 is left, 6 is right, 7 is front left, 9 is front right, 1 is back left and 3 is back right. As soon as you answer, it says something like "Question 1: Correct. The correct answer was front.", and after a short pause the next question plays.
+In the modes where you answer a direction, the keys of the numeric keypad are laid out like the directions: 8 is front, 2 is back, 4 is left, 6 is right, 7 is front left, 9 is front right, 1 is back left and 3 is back right. As soon as you answer, the tool says something like "Question 1: Correct. The correct answer was front.", and after a short pause the next question plays.
 
 -- If you miss the sound
 
 - F4 plays the current question again
-- When Repeat is on (numpad 0 turns it on and off; it is on at start), the question sound keeps playing with pauses until you answer. If speech covers it, just wait
+- When repeat playback is on (numpad 0 turns it on and off; it is on at start), the question sound keeps playing with pauses until you answer. If speech covers it, just wait
 - F6 stops the sound and the repeating
 
 -- Turning
@@ -168,7 +168,7 @@ Page Up and Page Down turn your face 15 degrees up or down (up to straight up or
 
 - F5: the results of the current mode
 - F9: the current settings
-- F10: the running totals of the ear-shape data (pinnae) (chapter 7)
+- F10: the running totals for each set of ear-shape data, or pinna (chapter 7)
 - F1: the keyboard help window
 
 == 7. The modes
@@ -189,7 +189,7 @@ Not scored. Numpad slash plays a sound straight up, 8 up (45 degrees), 5 level a
 
 -- Quiz (F3)
 
-Sounds play from various directions and you answer the direction. Choose the number of directions in Difficulty (left and right only, 4 directions (front, back, left and right), 8 directions or 12 directions). Besides your accuracy, the results count how often you confused front and back. This is the most common mistake when listening with someone else's ear-shape data.
+Sounds play from various directions and you answer the direction. Choose the number of directions in Difficulty: left and right only, 4 directions (front, back, left and right), 8 directions or 12 directions. Besides your accuracy, the results count how often you confused front and back. This is the most common mistake when listening with someone else's ear-shape data.
 
 -- Training (F7)
 
@@ -197,17 +197,17 @@ Directions you get wrong come back more often. After a wrong answer, the correct
 
 -- Rotation test (Ctrl+F2)
 
-A sound travels half a circle around you in 3 seconds, and you answer which way it went. For a level circle, answer numpad 4 for counterclockwise (front, then left, back, right) or 6 for clockwise. For a sound passing overhead, answer 8 for back to front or 2 for front to back. The starting point changes every time, and confusing front and back makes the direction sound reversed, so this tests front and back through movement. Sounds passing overhead are asked only when a measured pinna is chosen.
+A sound travels half a circle around you in 3 seconds, and you answer which way it went. For a level circle, answer numpad 4 for counterclockwise (front, then left, back, right) or 6 for clockwise. For a sound passing overhead, answer 8 for back to front or 2 for front to back. The starting point changes every time. Confusing front and back makes the direction sound reversed, so this tests front and back through movement. Sounds passing overhead are asked only when a measured pinna is chosen.
 
 -- Up/down test (Shift+F3) and up/down test from the front (Ctrl+F3)
 
-Answer the height of the sound: straight up, up, level or down (numpad slash, 8, 5 and 2). Shift+F3 mixes in the directions of the difficulty; Ctrl+F3 always plays from the front and changes only the height. They work only when a measured pinna is chosen. Down goes only to 45 degrees, because the measured data stops there.
+Answer the height of the sound: straight up, up, level or down (numpad slash, 8, 5 and 2). Shift+F3 plays from a mix of the directions set by the difficulty. Ctrl+F3 always plays from the front and changes only the height. They work only when a measured pinna is chosen. Down goes only to 45 degrees, because the measured data stops there.
 When the reference sound is on (numpad asterisk turns it on and off; it is on at start), a level sound from the same direction plays before the question sound, so you can answer whether the second sound is higher or lower than the first.
 
 -- Choose a pinna (F8) and choose a pinna for up and down (Ctrl+F8)
 
-Tries several sets of ear-shape data (pinnae) one after another, to find the one that suits you. F8 tests directions (front and back); Ctrl+F8 tests heights (up and down). Every round includes your current best pinna as a reference (listeners improve as they go, so differences only show within the same round). Results add up over time, and F10 reads the ranking. Try them all over several rounds.
-Choose the pinna that did best in HRTF in the settings. When a round ends, the tool switches from the pinna it was trying back to the one chosen in the settings.
+These modes try several sets of ear-shape data (pinnae) one after another, to find the one that suits you. F8 tests directions (front and back); Ctrl+F8 tests heights (up and down). Every round includes your current best pinna as a reference (listeners improve as they go, so differences only show within the same round). Results add up over time, and F10 reads the ranking. Try them all over several rounds.
+Choose the pinna with the best running totals in HRTF in the settings area. When a round ends, the tool switches from the pinna it was trying back to the one chosen in the settings area.
 
 -- Head wobble measurement (F11)
 
@@ -227,7 +227,7 @@ The number of questions in the scored modes. Where it depends on the difficulty 
 
 == 8. Settings that help you tell directions apart
 
-With someone else's ear-shape data, it is easy to confuse front with back and up with down. The settings have six aids for this. The details of the numbers are in CUES.en.md in the same folder.
+With someone else's ear-shape data, it is easy to confuse front with back and up with down. There are six aids for this. Five are chosen in the settings area; the reference sound is turned on and off with numpad asterisk. The details of the numbers are in CUES.en.md in the same folder.
 
 -- Aids for front and back
 
@@ -239,11 +239,11 @@ Head wobble (Standard at start):
 -- Aids for up and down
 
 Up/down emphasis (percent, 0 at start):
-  Makes higher sounds brighter and lower sounds more muffled. It is not how things naturally sound, but it is easy to learn. It follows the height as seen from your face, so facing up with Page Up makes level sounds darker.
+  Makes higher sounds brighter by boosting their high frequencies, and lower sounds more muffled. It is not how things naturally sound, but it is easy to learn. It follows the height as seen from your face, so facing up with Page Up makes level sounds darker.
 Head tilt (Off at start):
-  Adds an automatic sway of tilting your head toward each shoulder in turn. Sounds above and below move left and right in opposite directions, and level sounds in front do not move.
+  Adds an automatic sway of tilting your head towards each shoulder in turn. Sounds above and below move left and right in opposite directions, and level sounds in front do not move.
 Floor reflection (off at start):
-  Adds the sound that bounces off the floor. The higher the sound, the longer the gap between the direct sound and the reflection. When a Space is chosen, it already includes the floor reflection, so turn this off.
+  Adds the sound that bounces off the floor. The higher a sound is placed, the longer the gap between the direct sound and the reflection. When a Space is chosen, it already includes the floor reflection, so turn this off.
 Reference sound (numpad asterisk, on at start):
   In the up/down tests, plays a level sound from the same direction before the question sound (chapter 7).
 
@@ -284,7 +284,7 @@ Places you can choose in Space in the settings. The reverb time is for middle so
 
 -- Furniture amount and number of people
 
-Even in a room of the same size, furniture and people change the sound. Furniture amount and Number of people in the settings add furniture and people to the chosen space. The reverb becomes shorter and quieter by as much as they absorb, and reflections from the floor and walls become weaker by as much as they block. Furniture works only in closed rooms; people are added to any space. The values are rough estimates to change the sound broadly, and where things stand is not modelled.
+Even in a room of the same size, furniture and people change the sound. Furniture amount and Number of people in the settings area add furniture and people to the chosen space. The reverb becomes shorter and quieter by as much as they absorb, and reflections from the floor and walls become weaker by as much as they block. Furniture works only in closed rooms; people are added to any space. The values are rough estimates to change the sound broadly, and where things stand is not modelled.
 Things you can put in a space. The absorption is for middle sounds (1 kilohertz), given as the area of a surface that absorbs completely. The larger the blocking area, the more it scatters reflections from the floor and walls. The table has 10 rows. The columns are Thing, Absorption, Blocking area.
 - Thing: standing person / Absorption: 0.46 square metres / Blocking area: 0.5 square metres
 - Thing: seated person / Absorption: 0.5 square metres / Blocking area: 0.4 square metres
@@ -294,7 +294,7 @@ Things you can put in a space. The absorption is for middle sounds (1 kilohertz)
 - Thing: table / Absorption: 0.08 square metres / Blocking area: 1.2 square metres
 - Thing: full bookshelf / Absorption: 0.55 square metres / Blocking area: 1.5 square metres
 - Thing: bed / Absorption: 1.5 square metres / Blocking area: 3 square metres
-- Thing: wooden cabinet / Absorption: 0.05 square metres / Blocking area: 1 square metres
+- Thing: wooden cabinet / Absorption: 0.05 square metres / Blocking area: 1 square metre
 - Thing: cardboard box / Absorption: 0.25 square metres / Blocking area: 0.5 square metres
 
 What each Furniture amount puts in the room. It grows with the floor area; the numbers here are for a floor of 20 square metres (for example 5 by 4 metres). People are not included. The table has 4 rows. The columns are Furniture amount, Per 20 square metres of floor.
@@ -305,22 +305,22 @@ What each Furniture amount puts in the room. It grows with the floor area; the n
 
 -- Precise reverb
 
-Turning on Precise reverb in the settings replaces the late reverb of closed rooms with a precisely computed one. The provided closed rooms are computed already, so they switch at once. For closed rooms you design yourself, if pyroomacoustics is installed, it takes ten seconds or more to compute in the background; meanwhile the light version plays, and it switches when ready. Computed reverbs are saved and are ready at once next time. Spaces with open sides, such as a street between buildings, and spaces with furniture or people keep the light version.
+Turning on Precise reverb in the settings area replaces the late reverb of closed rooms with a precisely computed one. When it is off, the reverb is made by lighter processing (called the light version below). The provided closed rooms are computed already, so they switch at once. For closed rooms you design yourself, if pyroomacoustics is installed, the reverb takes ten seconds or more to compute in the background. Meanwhile the light version plays, and the tool switches when the computation is done. Computed reverbs are saved and are ready at once next time. Spaces with open sides, such as a street between buildings, and spaces with furniture or people keep the light version.
 
 == 10. Designing your own spaces and reverbs
 
-The Design a space (Alt+E) and Design a reverb (Alt+G) buttons in the settings open a window of their own. In both, when you adjust the values and save them with a name, they appear in the Space and Reverb choices as "Yours: name", already chosen.
+The Design a space (Alt+E) and Design a reverb (Alt+G) buttons in the settings area each open a window of their own. In both, when you adjust the values and save them with a name, they appear in the Space and Reverb choices as "Yours: name", already chosen.
 
 -- Using the window
 
 1. In the first field, Start from, choose a provided space or reverb, or one you made. Its values fill the fields below
-2. Change the values in the fields. The Current settings field describes the result in words, such as the length of the reverb (Tab back to it to check)
+2. Change the values in the fields. Each time you change a value, the Current settings field describes the result in words, such as the length of the reverb. This field comes after the value fields, so move to it with Tab to read it
 3. Play with these settings (Alt+P) lets you hear it from the front before saving
 4. Type a name in the Name field and press Save (Alt+S). Saving with the same name replaces it
-5. Escape or Close closes the window, and the sound returns to what is chosen in the settings
+5. Escape or Close closes the window, and the sound returns to what is chosen in the settings area
 
 To delete one you made, type its name in the Name field and press Delete (Alt+D) twice (no confirmation window opens).
-In the material lists, materials that suit the surface come first (floor materials for the floor, ceiling materials for the ceiling); the rest follow, starting with "Other". All the materials are in the appendix. Furniture amount can be chosen only when the kind is Room.
+In the material lists, materials that suit the surface come first (floor materials for the floor, ceiling materials for the ceiling); the rest follow, each with "Other" at the start of its name. All the materials are in the appendix. Furniture amount can be chosen only when the kind is Room.
 
 -- Fields of the Design a space window
 
@@ -339,7 +339,7 @@ The fields of the Design a space window. Listed in the order of Tab. The table h
 - Field: Right wall material / Type: Choice / Range or choices: 91 choices (the same as the list of materials in the appendix; materials that suit the surface come first)
 - Field: Listener position, percent from the left wall / Type: Number / Range or choices: 5 to 95
 - Field: Listener position, percent from the back wall / Type: Number / Range or choices: 5 to 95
-- Field: Amount of furniture (rooms only). Choosing one fills in the furniture numbers below to suit the floor area / Type: Choice / Range or choices: 5 choices: Use the numbers below as they are; None; A little; Normal; A lot
+- Field: Furniture amount (rooms only). Choosing one fills in the furniture numbers below to suit the floor area / Type: Choice / Range or choices: 5 choices: Use the numbers below as they are; None; A little; Normal; A lot
 - Field: Standing person count / Type: Number / Range or choices: 0 to 1000
 - Field: Seated person count / Type: Number / Range or choices: 0 to 1000
 - Field: Sofa count / Type: Number / Range or choices: 0 to 1000
@@ -377,17 +377,17 @@ The fields of the Design a reverb window. Listed in the order of Tab. The table 
 
 -- Where they are saved
 
-Your own spaces and reverbs are saved in user_presets.json in the settings folder of this folder. If this file becomes damaged, the tool still starts: it keeps the unreadable file with .broken added to its name and starts with none. This is mentioned at the top of the Status log field at start.
+Your own spaces and reverbs are saved in user_presets.json in the settings folder of this folder. If this file becomes damaged, the tool still starts: it keeps the unreadable file with .broken added to its name and starts with none. The top of the Status log field says so when the tool starts.
 
 == 11. Saved results
 
 When a scored mode ends, the results are saved automatically in the logs folder of this folder, and the name of the saved file is read out. The file name joins the name of the mode, the date and the time (for example quiz_20261016_093000.txt). The mode names are quiz for the quiz, training for training, calib for choosing a pinna, calib_elev for choosing a pinna for up and down, ab for the head wobble measurement, elev for the up/down test, elev_front for the up/down test from the front, and rotation for the rotation test.
 The file is plain text, in the display language of the tool, with the mode, the date and time, the settings at the time, a summary of the results and the result of each question, in that order. You can read it in Notepad.
-The running totals of choosing a pinna build up in pinna_records.json (directions) and pinna_records_elev.json (heights) in the logs folder. To start the totals again, close the tool and delete these files.
+The running totals of choosing a pinna build up in pinna_records.json (directions) and pinna_records_elev.json (heights) in the logs folder. To start the totals again, close the tool and delete the file for the totals you want to reset.
 
 == 12. List of keys
 
-This list is made from the tool's F1 help and from the key tables the tool actually uses.
+The lists in this chapter are made from the tool's F1 help and from the key assignments the tool actually uses.
 
 -- Mode keys
 
@@ -481,13 +481,13 @@ This chapter is for people who want to use audiospace in a game or tool written 
 
 -- Installing
 
-Run the following in this folder. Add playback to play sound on a real device.
+Run the following in this folder. [playback] also installs the components that play sound (sounddevice) and read sound files such as wav (soundfile).
 
     python -m pip install -e ".[playback]"
 
-To use the distributed wheel (audiospace-0.8.4-py3-none-any.whl), run the following in the folder that has the file. The wheel does not include the measured data of the 20 pinnae; it includes the default pinna (pinna E), both the horizontal-only data and the full sphere.
+To use the distributed wheel (audiospace-0.8.5-py3-none-any.whl), run the following in the folder that has the file. The wheel does not include the measured data of the 20 pinnae; it includes the default pinna (pinna E), both the horizontal-only data and the full sphere.
 
-    python -m pip install "audiospace-0.8.4-py3-none-any.whl[playback]"
+    python -m pip install "audiospace-0.8.5-py3-none-any.whl[playback]"
 
 -- Coordinates and facing
 
@@ -520,9 +520,9 @@ A long file such as background music (longer than about 44 seconds of 48 kHz ste
                     delay_s=0.0094)
 
 With delay_s, a sound starts that many seconds later, exact to the sample. Footstep patterns and rhythm cues need no timer in the game.
-Play sounds whose offsets must stay exact inside with player.together(). Sounds played inside wait until the with-block ends, and all count from the same moment. Calling play several times without together, an audio block may come between the calls, and only the later sound starts about 11 milliseconds late. With reflections and echoes, which work on short offsets, this error is easy to hear. If an exception is raised inside, the sounds played inside are dropped unplayed.
-A waiting sound also holds a source slot. Stopping a waiting sound removes it at once (see "Start time" in README.en.md).
-Delayed or not, a sound starts exactly as its data starts, from its first sample. Until November 18, 2026, the first 11 milliseconds or so faded in from gain 0, so a click that was a single first sample could not be heard. A sound cut in the middle of a waveform clicks at the start, so give the data a short fade (see "A sound starts as its data" in README.en.md).
+Play sounds whose offsets must stay exact inside with player.together(). Sounds played inside wait until the with-block ends, and all count from the same moment. If you call play several times without together, an audio block may be processed between the calls, and then only the later sound starts about 11 milliseconds late. With reflections and echoes, which work on short offsets, this error is easy to hear. If an exception is raised inside, the sounds played inside are dropped unplayed.
+A sound that is waiting for its delay also holds a source slot. Stopping a waiting sound removes it at once (see "Start time" in README.en.md).
+Delayed or not, a sound starts exactly as its data starts, from its first sample, at the gain you set (there is no fade-in). Even a click that is a single first sample is heard as it is. This means a sound cut in the middle of a waveform clicks at the start, so give the data a short fade (see "A sound starts as its data" in README.en.md).
 
 -- Sound groups (volume of effects, music and voice)
 
@@ -537,7 +537,7 @@ Delayed or not, a sound starts exactly as its data starts, from its first sample
 
 When you give play a name with group, you can set the volume, pause and stop for each named set. A group's volume multiplies each sound's own gain and distance, so an "effects volume" on a settings screen is a single call to set_group_gain. You can set it before anything plays.
 set_ducking lowers a group while a sound of another group plays. For example, the music goes down by 12 dB while a voice plays and comes back when it ends. The volume set with set_group_gain is kept. For a voice that does not go through this library, such as a screen reader, lower the group with hold_ducking("music", True) and bring it back with hold_ducking("music", False).
-Sounds in no group sound as before (see "Sound groups" in README.en.md).
+A sound played without group is in no group, and no group volume or ducking applies to it (see "Sound groups" in README.en.md).
 
 -- Playing the next sound when one ends
 
@@ -575,7 +575,7 @@ The function is called when you call poll_ends, on the thread that calls it. If 
         selection.answer(wait_for_answer())     # the direction answered
     speak(selection.finish())                   # add to the totals, save, restore
 
-This puts the same flow as this tool's "choose a pinna" (F8) into a game screen. One round compares a few pinnae and always includes the current best as the reference. Listeners improve over time, so the ranking uses the difference from the reference within one round. selection.best() gives the best overall. To choose a pinna for up and down, add mode=MODE_ELEVATION and answer the height with answer_elevation. The pinna data (the SOFA files in assets/hrtf/viking) is not in the wheel, so ship it with your game (see "Choosing a pinna inside a game" in README.en.md).
+This puts the same flow as this tool's "choose a pinna" (F8) into a game screen. One round compares a few pinnae and always includes the current best pinna as the reference. Listeners improve over time, so the ranking uses the difference from the reference within one round. selection.best() gives the best overall. To choose a pinna for up and down, add mode=MODE_ELEVATION and answer the height with answer_elevation. The pinna data (the SOFA files in assets/hrtf/viking) is not in the wheel, so ship it with your game (see "Choosing a pinna inside a game" in README.en.md).
 
 -- Playing sounds above and below
 
@@ -589,7 +589,7 @@ The default pinna data covers only the horizontal plane, so a sound placed above
     player.set_space("wood_room")            # a space with materials (names from space_labels())
     player.set_space(None)                   # remove the space
 
-When you switch spaces, the old reverb dies away naturally and the new one fades in smoothly. You can also register a space for each place and switch automatically to the one where the listener is (see Moving between places in README.en.md).
+When you switch spaces, the old reverb dies away naturally and the new one fades in smoothly. You can also register a space for each place and switch automatically to the one where the listener is (see "Moving between places" in README.en.md).
 
 -- Adding furniture and people
 
@@ -630,7 +630,7 @@ Taking the listener as facing north, north is the front wall, south the back wal
     player.set_opening("kitchen_door")                  # open it
 
 When spaces are registered for each place with set_spaces (or, for a single room, with set_space), set_auto_occlusion makes a sound behind a wall muffled and quieter automatically. How much depends on the wall's material: about 22 dB through concrete, 14 dB through a wooden door and 3 dB through a curtain. Hearing a sound through a wall is itself a cue, so it is never lowered until it cannot be heard.
-Doors and windows are holes cut into walls with Opening (a box around the hole). Place the box so that it covers the wall's thickness. Sound through an open hole is not lowered. When the straight way is blocked by walls, it looks for a way round through holes and open faces, and if that is louder, the sound comes from the direction of your room's doorway. A sound round the corner of a corridor is then heard from the room's doorway.
+Doors and windows are holes cut into walls with Opening (a box around the hole). Place the box so that it covers the wall's thickness. Sound through an open hole is not lowered. When walls block the straight path from the sound to the listener, the library looks for a way round through holes and open sides. If the way round is louder, the sound comes from the direction of the doorway of the listener's room. For example, a sound round the corner of a corridor is heard from the room's doorway.
 A sound played with occlude=False is not lowered by walls. player.sound_occlusion(h).walls tells which walls it passed through (see "Sounds through walls" in README.en.md).
 
 -- Display language
@@ -643,7 +643,7 @@ Text meant for people, such as names, status lines and error messages, is Japane
     if event is not None:
         speak(event.message)           # text to read aloud; speak is your own speech function
 
-When the sound output stops, for example because headphones were unplugged, poll_device reconnects by itself and tells you that it reconnected or that the device is not back yet. It tells you only when the state changes. If it cannot reconnect, it keeps trying every 3 seconds. When the new device runs at another sample rate, event.kind is DEVICE_RATE_CHANGED; then create the player again with SpatialPlayer.open. player.watch_device(function) does the same on another thread and calls the function with each event (see "When the output device disappears" in README.en.md).
+When the sound output stops, for example because headphones were unplugged, poll_device reconnects by itself and tells you that it reconnected or that the device is not back yet. It tells you only when the state changes. If it cannot reconnect, it keeps trying every 3 seconds. When the device it reconnects to runs at a different sample rate from before, event.kind is DEVICE_RATE_CHANGED; then create the player again with SpatialPlayer.open. player.watch_device(function) does the same on another thread and calls the function with each event (see "When the output device disappears" in README.en.md).
 
 -- Trying without sound
 
@@ -656,37 +656,37 @@ The default pinna data is licensed under CC BY 4.0, so when you distribute it in
 == 14. Troubleshooting
 
 There is no sound:
-  Check that your headphones are the default playback device in Windows. Also, if the environment variable AUDIOSPACE_SILENT is set to 1, no sound plays (a setting for the automatic tests, for example after running set AUDIOSPACE_SILENT=1 in a command prompt). Starting the tool with the launcher clears this setting.
+  Check that your headphones are the default playback device in Windows. Also, if the environment variable AUDIOSPACE_SILENT is set to 1, no sound plays (a setting for the automatic tests, for example after running set AUDIOSPACE_SILENT=1 in a command prompt). The launcher clears this setting before it starts the tool.
 The sound stopped partway:
   When the sound output stops, for example because headphones were unplugged, the tool says so and reconnects by itself. If it cannot, connect the headphones or another device again, and the sound comes back within a few seconds. If a question was playing, F4 plays it again.
 The tool does not speak:
-  accessible_output2 may not be installed. Run the command of chapter 3 again. The fields of the window can still be read with your screen reader.
+  accessible_output2 may not be installed. Run the command of chapter 3 again. Even without it, the fields of the window can be read with your screen reader.
 Nothing happens when I answer with the keypad:
   Check that NumLock is on. Also, answers are not accepted before the question sound plays (including the moment just after an answer, while the result is spoken).
 The up/down tests or Compare heights do not start:
   Choose a measured pinna (Measured Viking) in HRTF. The synthetic data has no information about up and down.
 I want the settings back as they first were:
-  Close the tool, then delete app_settings.json in the settings folder. At the next start it begins with the "value at start" in the table in chapter 5. If the saved settings file cannot be read, the tool renames it to app_settings.json.broken, starts with the values at start and says so in the status log.
+  Close the tool, then delete app_settings.json in the settings folder. At the next start it begins with the "value at start" in the table in chapter 5. If the saved settings file cannot be read, the tool renames it to app_settings.json.broken, starts with the values at start and says so in the Status log field.
 Precise reverb stays on the light version:
   Spaces with open sides and spaces with furniture or people use the light version. Closed rooms you design yourself cannot be computed without pyroomacoustics. F9 reads which reverb is playing.
 I cannot tell front from back:
   Set Head wobble to Standard or Strong, and listen while turning with the left and right arrows. Finding a pinna that suits you with Choose a pinna (F8) may also help.
 The text is in the wrong language:
-  The language follows the display language of Windows. To choose it, set AUDIOSPACE_LANG to en or ja (chapter 2), for example by running set AUDIOSPACE_LANG=en in a command prompt and then starting the tool from that command prompt.
+  The language follows the display language of Windows. To choose it, set AUDIOSPACE_LANG to en or ja (chapter 2), for example by running set AUDIOSPACE_LANG=en in a command prompt and then starting the tool in the same command prompt with the command in chapter 4.
 My own spaces are gone:
   If the saved file is damaged, the tool starts with none. The damaged file is kept in the settings folder with .broken added to its name (chapter 10).
 
 == 15. License and credits
 
 audiospace is under the MIT License: you are free to use it in games, sell it and use it in research. The full text is in LICENSE in the same folder. There is no warranty.
-The default pinna and the measured pinna data in the assets folder come from the Viking HRTF Dataset v2 and are used under CC BY 4.0. They are not covered by the MIT License. When you distribute them in your product, show the following text (ATTRIBUTION.en.md has the details).
+The data of the default pinna and of the measured pinnae in the assets folder come from the Viking HRTF Dataset v2 and are used under CC BY 4.0. They are not covered by the MIT License. When you distribute them in your product, show the following text (ATTRIBUTION.en.md has the details).
 This software includes HRTF data from the Viking HRTF Dataset v2 by Spagnol, Miccini and Unnthorsson (2020, https://doi.org/10.5281/zenodo.4160401), based on The Viking HRTF dataset by Spagnol, Purkhus, Bjornsson and Unnthorsson (SMC 2019), used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: restricted to the horizontal plane, converted from SOFA to the NumPy npz format.
 This text is for using the default pinna (pinna E, horizontal plane only). For the full-sphere default (full_sphere=True), attribution(full_sphere=True) returns the text. That text, and the text for using the pinna data in the assets folder (.sofa) unchanged, are in ATTRIBUTION.en.md.
 The table of material absorption was made from the material data of pyroomacoustics (MIT License) (ATTRIBUTION.en.md).
 
 -- How this was made
 
-The code of audiospace was written by an AI model (Claude, by Anthropic). The author's part was deciding what to build, listening tests with headphones (the author chose the default pinna by comparing them by ear), checking that it works and deciding what to fix, and publishing and maintaining it. The code is verified by automatic tests and by the author's checks on a real computer, but mistakes may remain.
+The code of audiospace was written by an AI model (Claude, by Anthropic). The author's part was deciding what to build, listening tests with headphones (the author chose the default pinna by comparing them by ear), checking that it works and deciding what to fix, and publishing and maintaining it. The code is checked by automatic tests and by the author on a real computer, but mistakes may remain.
 
 -- Support
 
@@ -787,3 +787,5 @@ Materials in the order of their categories. The name (program) is what you write
 - Category: Special absorbers / Name: Microperforated glass sheets / Name (program): microperforated_glass_sheets
 - Category: Special absorbers / Name: Hanging absorber panels (40 cm apart) / Name (program): hanging_absorber_panels_1
 - Category: Special absorbers / Name: Hanging absorber panels (70 cm apart) / Name (program): hanging_absorber_panels_2
+
+That is all.
