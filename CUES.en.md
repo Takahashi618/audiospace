@@ -1,6 +1,6 @@
 # Front/back and up/down cues (the processing applied to sources)
 
-As of audiospace 0.8.5. This lists the processing that the library
+As of audiospace 0.8.6. This lists the processing that the library
 (`audiospace/`) and the Localization Tool (the listening test app,
 `demo/localization_app.py`) apply to sources to make front and back, and up
 and down, easier to tell apart. (日本語版は [CUES.md](CUES.md)。)

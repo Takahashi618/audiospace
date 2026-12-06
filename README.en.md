@@ -118,8 +118,8 @@ To install the wheel (use the real file name; the second line is for
 playing on a real device too):
 
 ```
-python -m pip install audiospace-0.8.5-py3-none-any.whl
-python -m pip install "audiospace-0.8.5-py3-none-any.whl[playback]"
+python -m pip install audiospace-0.8.6-py3-none-any.whl
+python -m pip install "audiospace-0.8.6-py3-none-any.whl[playback]"
 ```
 
 With the wheel alone there are no baked reverb IRs, so `use_room_ir()`
