@@ -1,6 +1,6 @@
 # 前後と上下の手がかり（音源にかけている処理の一覧）
 
-audiospace 0.8.6 時点の内容です。ライブラリ（`audiospace/`）と定位確認ツール（聴き取りのアプリ、`demo/localization_app.py`）が、前後と上下を聞き分けやすくするために音源へかけている処理をまとめます。（English: [CUES.en.md](CUES.en.md)）
+audiospace 0.8.7 時点の内容です。ライブラリ（`audiospace/`）と定位確認ツール（聴き取りのアプリ、`demo/localization_app.py`）が、前後と上下を聞き分けやすくするために音源へかけている処理をまとめます。（English: [CUES.en.md](CUES.en.md)）
 
 件数は次のとおりです。
 

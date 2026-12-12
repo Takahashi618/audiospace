@@ -75,8 +75,8 @@ Python 3.10 以降で動きます。必須の依存は numpy と scipy だけで
 wheel を入れる場合は、次を実行します（ファイル名は実物に合わせてください）。2行目は、実機での再生も使う場合です。
 
 ```
-python -m pip install audiospace-0.8.6-py3-none-any.whl
-python -m pip install "audiospace-0.8.6-py3-none-any.whl[playback]"
+python -m pip install audiospace-0.8.7-py3-none-any.whl
+python -m pip install "audiospace-0.8.7-py3-none-any.whl[playback]"
 ```
 
 wheel だけの環境には焼き込み済みの残響 IR が無いので、`use_room_ir()` は実行時に部屋を計算します（pyroomacoustics が要ります。`[rooms]` か `[full]` で入ります）。zip の `assets/reverb/` を手元に置けば、`load_room_ir(名前, レート, directory=...)` で読み込めます。
@@ -549,6 +549,12 @@ hrir = hrir.decimated(15.0)                      # さらに方位を間引く
 WASAPI 共有モードは PortAudio 側でリサンプリングしません。そのため、サンプルレートが、Windows のサウンド設定でそのデバイスに設定されている値と一致しないと `Invalid sample rate [PaErrorCode -9997]` で開けません。
 
 `SpatialPlayer.open()` はデバイスの `default_samplerate` を読んでから HRIR をそのレートで構築するので、通常は意識しなくてかまいません。IR を自前で読み込む場合は `RoomIr.resampled(rate)` を通してください。
+
+### 音がぷつぷつ欠けるときは、出力のバッファを長くする
+
+`SpatialPlayer.open()` の既定（`latency="low"`）では、WASAPI 共有モードの出力のバッファは約22ミリ秒です。音の処理は Python のコールバックで動くので、ほかのスレッドが GIL を長く持つと、呼び出しが遅れます。遅れがバッファより長いと音が欠けますが、WASAPI 共有モードはこれを途切れ（`underruns`）として知らせません。
+
+キーを押してすぐに音が返らなくてもよいゲームでは、`SpatialPlayer.open(latency=0.05)` のように秒で指定してください。バッファが長くなり（0.05 で約61ミリ秒）、欠けにくくなります。実際の長さは `player.latency_ms` で、コールバックが Python を待った時間の最大は `player.worst_wait_ms` で読めます。
 
 ### 合成 HRIR は前後を区別できない
 

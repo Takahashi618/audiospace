@@ -118,8 +118,8 @@ To install the wheel (use the real file name; the second line is for
 playing on a real device too):
 
 ```
-python -m pip install audiospace-0.8.6-py3-none-any.whl
-python -m pip install "audiospace-0.8.6-py3-none-any.whl[playback]"
+python -m pip install audiospace-0.8.7-py3-none-any.whl
+python -m pip install "audiospace-0.8.7-py3-none-any.whl[playback]"
 ```
 
 With the wheel alone there are no baked reverb IRs, so `use_room_ir()`
@@ -935,6 +935,12 @@ with `Invalid sample rate [PaErrorCode -9997]`.
 `SpatialPlayer.open()` reads the device's `default_samplerate` and builds the
 HRIR at that rate, so normally you need not think about it. If you load an
 IR yourself, pass it through `RoomIr.resampled(rate)`.
+
+### If the sound crackles, make the output buffer longer
+
+With the default of `SpatialPlayer.open()` (`latency="low"`), the output buffer in WASAPI shared mode is about 22 ms. The sound is rendered in a Python callback, so when another thread holds the GIL for long, the callback runs late. When it is later than the buffer, a piece of the sound is lost, and WASAPI shared mode does not report this as an underrun (`underruns`).
+
+In a game that does not need the sound right after a key press, give the latency in seconds, such as `SpatialPlayer.open(latency=0.05)`. The buffer becomes longer (about 61 ms for 0.05) and the sound is lost less easily. `player.latency_ms` gives the actual length, and `player.worst_wait_ms` the longest time the callback waited for Python.
 
 ### The synthetic HRIR cannot tell front from back
 

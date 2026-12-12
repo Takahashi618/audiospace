@@ -93,8 +93,11 @@ class SpatialPlayer:
 
     def __init__(self, engine: SpatialEngine,
                  choice: DeviceChoice | None = None,
-                 exclusive: bool = False) -> None:
+                 exclusive: bool = False,
+                 latency: float | str = "low") -> None:
         self.engine = engine
+        #: PortAudio の出力の遅れの指定（"low" か秒）。start() と reopen() で使う
+        self.latency = latency
         # どの作り方でも、読み上げ（describe）を実際のモードに合わせる
         self.choice = (_mark_exclusive(choice, exclusive)
                        if choice is not None else None)
@@ -124,6 +127,11 @@ class SpatialPlayer:
         # ので、気づけるよう status() に出す
         self.block_mismatches = 0
         self.last_mismatch_frames = 0
+        # 機器が呼び出しを始めてから、このコールバックが動き出すまでの時間（ミリ秒）。
+        # Python の GIL を待つ時間がほとんど。出力のバッファより長く待つと、WASAPI 共有では
+        # 途切れとして知らされないまま音が欠ける
+        self.last_wait_ms = 0.0
+        self.worst_wait_ms = 0.0
         # decoded-file cache: a game replays the same footstep hundreds of
         # times, and decoding plus resampling on every play() is disk I/O
         # in the middle of gameplay
@@ -173,7 +181,8 @@ class SpatialPlayer:
              exclusive: bool = False,
              sample_rate: int | None = None,
              head_wobble: "HeadWobble | str | None" = None,
-             full_sphere: bool = False
+             full_sphere: bool = False,
+             latency: float | str = "low"
              ) -> "SpatialPlayer":
         """Pick a device, build a matching engine, and start playback.
 
@@ -184,6 +193,11 @@ class SpatialPlayer:
         and below are rendered too) instead of the horizontal one.  It
         cannot be combined with `hrir` or `sofa_path` (ValueError): those
         already choose the HRTF.
+
+        `latency` is the output latency: "low" (about 22 ms in WASAPI shared
+        mode) or seconds, such as 0.05 (about 61 ms).  A longer one costs
+        response time but keeps the sound whole when the callback is held
+        up (see `worst_wait_ms`); `latency_ms` reports what the device gave.
         """
         if full_sphere and (hrir is not None or sofa_path):
             raise ValueError(
@@ -212,7 +226,7 @@ class SpatialPlayer:
             engine.set_head_wobble(
                 WOBBLE_PRESETS[head_wobble]
                 if isinstance(head_wobble, str) else head_wobble)
-        player = cls(engine, choice, exclusive)
+        player = cls(engine, choice, exclusive, latency=latency)
         player.set_reverb(reverb)
         player.start()
         return player
@@ -229,7 +243,8 @@ class SpatialPlayer:
                 return
             self._stream = open_output_stream(self.choice, self._callback,
                                               block=self.engine.block,
-                                              exclusive=self.exclusive)
+                                              exclusive=self.exclusive,
+                                              latency=self.latency)
             self._stream.start()
 
     def close(self) -> None:
@@ -274,6 +289,7 @@ class SpatialPlayer:
         self._last_callback = started
         if status:
             self.underruns += 1
+        self._measure_wait(time_info)
         try:
             if frames == self.engine.block:
                 outdata[:] = self.engine.render()
@@ -294,6 +310,38 @@ class SpatialPlayer:
             self._sum_ms += elapsed
             self._measured += 1
             self.worst_ms = max(self.worst_ms, elapsed)
+
+    def _measure_wait(self, time_info) -> None:
+        """How long the device's call waited before this callback ran.
+
+        PortAudio stamps `currentTime` when it starts the call; the stream's
+        clock read here is the same clock, so the difference is the time
+        spent waiting (almost all of it for Python's GIL).
+        """
+        stream = self._stream
+        try:
+            begun = float(time_info.currentTime)
+            if stream is None or begun <= 0.0:
+                return
+            wait = (float(stream.time) - begun) * 1000.0
+        except Exception:  # noqa: BLE001 -- a measurement must not stop sound
+            return
+        if wait < 0.0:
+            return
+        self.last_wait_ms = wait
+        if wait > self.worst_wait_ms:
+            self.worst_wait_ms = wait
+
+    @property
+    def latency_ms(self) -> float | None:
+        """The output latency the device gave, in ms (None with no device)."""
+        stream = self._stream
+        if stream is None:
+            return None
+        try:
+            return float(stream.latency) * 1000.0
+        except Exception:  # noqa: BLE001 -- a closed or fake stream
+            return None
 
     @property
     def mean_ms(self) -> float:
@@ -540,6 +588,7 @@ class SpatialPlayer:
         self.last_error = ""
         self.block_mismatches = 0
         self.last_mismatch_frames = 0
+        self.worst_wait_ms = 0.0
         self.engine.limited_blocks = 0
         self.engine.nonfinite_blocks = 0
         self.engine.source_errors = 0

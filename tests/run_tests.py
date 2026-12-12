@@ -2401,6 +2401,82 @@ def t_cache_byte_cap() -> str:
             "上限拡大後: 1回デコードで以後キャッシュ")
 
 
+@test("出力の遅れの指定が機器を開くところまで届き、待たされた時間を測れる")
+def t_latency_and_wait() -> str:
+    """呼び出しが Python の GIL に出力のバッファより長く待たされると、WASAPI 共有では
+    途切れとして知らされないまま音が欠ける（ぷつぷつと聞こえる）。バッファを長くする口と、待たされた時間の記録を確かめる。"""
+    sd = _sounddevice()
+    import audiospace.device as device_mod
+    import audiospace.player as player_mod
+    from audiospace.device import DeviceChoice
+
+    choice = DeviceChoice(index=3, name="Fake", host_api="Windows WASAPI",
+                          sample_rate=SR, latency_ms=3.0)
+    seen: list[dict] = []
+
+    class FakeOutput:
+        latency = 0.0607
+        time = 0.0
+
+        def __init__(self, **kw) -> None:
+            seen.append(kw)
+
+        def start(self) -> None:
+            pass
+
+        def stop(self) -> None:
+            pass
+
+        def close(self) -> None:
+            pass
+
+    real_stream = sd.OutputStream
+    try:
+        sd.OutputStream = FakeOutput
+        device_mod.open_output_stream(choice, lambda *a: None)
+        device_mod.open_output_stream(choice, lambda *a: None, latency=0.05)
+    finally:
+        sd.OutputStream = real_stream
+    assert [k["latency"] for k in seen] == ["low", 0.05], seen
+
+    real_open = player_mod.open_output_stream
+    opened: list[dict] = []
+    stream = FakeOutput()
+    try:
+        player_mod.open_output_stream = (
+            lambda *a, **k: opened.append(k) or stream)
+        player = SpatialPlayer(make_engine(), choice, latency=0.05)
+        player.start()
+        assert opened[-1]["latency"] == 0.05, opened
+        assert abs(player.latency_ms - 60.7) < 1e-6, player.latency_ms
+
+        class Info:
+            currentTime = 10.0
+
+        stream.time = 10.025                  # 25 ミリ秒待たされた
+        player._measure_wait(Info())
+        assert abs(player.last_wait_ms - 25.0) < 1e-6, player.last_wait_ms
+        stream.time = 20.004
+        Info.currentTime = 20.0
+        player._measure_wait(Info())
+        assert abs(player.last_wait_ms - 4.0) < 1e-6
+        assert abs(player.worst_wait_ms - 25.0) < 1e-6   # いちばん長いものが残る
+        Info.currentTime = 0.0                # 時刻をくれないホスト API は測らない
+        player._measure_wait(Info())
+        assert abs(player.last_wait_ms - 4.0) < 1e-6
+        player.reset_stats()
+        assert player.worst_wait_ms == 0.0
+    finally:
+        player_mod.open_output_stream = real_open
+        player._stream = None
+        player.silent = True
+        player.stop()
+
+    with SpatialPlayer.open(latency=0.05) as quiet:   # 無音: 機器を開かない
+        assert quiet.latency == 0.05 and quiet.latency_ms is None
+    return "既定は low。0.05 を渡すと機器を開くところまで届き、遅れ 60.7 ミリ秒を読める。待ちは 25 ミリ秒を覚える"
+
+
 @test("reopen: デバイス一覧を更新し、失敗しても状態が正直")
 def t_reopen() -> str:
     """PortAudio は列挙を初期化時に
@@ -5144,7 +5220,7 @@ TESTS = [
     # 0.3.0 レビュー対応（同日）
     t_coeff_no_boost, t_stereo_occlusion_state, t_ramp_semantics,
     t_rate_loop_points, t_rate_rejects_source, t_cache_byte_cap,
-    t_reopen,
+    t_reopen, t_latency_and_wait,
     # 2026-11-10 のレビュー対応
     t_review2_fade_inactive, t_review2_nan_recovers, t_review2_early_hold,
     t_review2_distinct_lines, t_review2_load_all_exact,

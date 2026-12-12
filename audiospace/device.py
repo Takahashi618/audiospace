@@ -122,8 +122,15 @@ def choose_output(prefer_host_api: str = "WASAPI",
 
 
 def open_output_stream(choice: DeviceChoice, callback, block: int = 512,
-                       channels: int = 2, exclusive: bool = False):
+                       channels: int = 2, exclusive: bool = False,
+                       latency: float | str = "low"):
     """Open a low-latency stream at the device's own sample rate.
+
+    `latency` is PortAudio's output latency: "low" (the default, about
+    22 ms in WASAPI shared mode) or seconds.  A longer one keeps the sound
+    whole when the callback is held up for longer than the buffer (the
+    callback waits for Python's GIL; WASAPI shared mode does not report
+    that as an underrun).
 
     Returns an un-started `sounddevice.OutputStream`.
     """
@@ -135,7 +142,7 @@ def open_output_stream(choice: DeviceChoice, callback, block: int = 512,
     return sd.OutputStream(device=choice.index,
                            samplerate=choice.sample_rate,
                            blocksize=block, channels=channels,
-                           dtype="float32", latency="low",
+                           dtype="float32", latency=latency,
                            callback=callback, extra_settings=extra)
 
 
