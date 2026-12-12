@@ -2430,13 +2430,17 @@ def t_latency_and_wait() -> str:
         def close(self) -> None:
             pass
 
-    real_stream = sd.OutputStream
+    # sounddevice を読み込めない機械では、代わりの部品に OutputStream が無い
+    real_stream = getattr(sd, "OutputStream", None)
     try:
         sd.OutputStream = FakeOutput
         device_mod.open_output_stream(choice, lambda *a: None)
         device_mod.open_output_stream(choice, lambda *a: None, latency=0.05)
     finally:
-        sd.OutputStream = real_stream
+        if real_stream is None:
+            del sd.OutputStream
+        else:
+            sd.OutputStream = real_stream
     assert [k["latency"] for k in seen] == ["low", 0.05], seen
 
     real_open = player_mod.open_output_stream
